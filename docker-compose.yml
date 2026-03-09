@@ -1,0 +1,12 @@
+services:
+  fx-tunnel:
+    container_name: cloudflared-tunnel
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel run --token ${TUNNEL_TOKEN}
+    networks:
+      - fx_proxy_net
+
+networks:
+  fx_proxy_net:
+    external: true
